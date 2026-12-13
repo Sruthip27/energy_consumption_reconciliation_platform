@@ -1,0 +1,8 @@
+dbt_energy_platform:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse/energy.duckdb
+      schema: main
+      threads: 1
