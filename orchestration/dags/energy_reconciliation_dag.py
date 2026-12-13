@@ -19,12 +19,10 @@ default_args = {
     "retry_delay": timedelta(minutes=5),
     "execution_timeout": timedelta(minutes=30),
 }
-
 with DAG(
     dag_id="energy_reconciliation_daily",
     description="SMARD + Open-Meteo ingestion, dbt models/tests, reconciliation report",
-    start_date=pendulum.datetime(2025, 1, 1, tz="Europe/Berlin"),
-    schedule=CronDataIntervalTimetable("0 6 * * *", timezone="Europe/Berlin"),
+    start_date=pendulum.datetime(2025, 1, 1, tz="Europe/Berlin"),    schedule=CronDataIntervalTimetable("0 6 * * *", timezone="Europe/Berlin"),
     catchup=False,
     max_active_runs=1,
     default_args=default_args,
