@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy reconciliation report</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem; color: #1f2933; }
+h1 { margin-bottom: 0.2rem; }
+.sub { color: #52606d; margin-bottom: 1.5rem; }
+.verdict { padding: 1rem 1.25rem; border-radius: 6px; font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem; }
+.ok { background: #e3f9e5; color: #0e5814; }
+.bad { background: #ffe3e3; color: #8a1c1c; }
+.cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.card { background: #f5f7fa; border-radius: 6px; padding: 0.75rem 1rem; min-width: 11rem; }
+.card .n { font-size: 1.4rem; font-weight: 600; }
+.card .l { color: #52606d; font-size: 0.85rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { border: 1px solid #d9e2ec; padding: 0.35rem 0.5rem; text-align: right; }
+th { background: #243b53; color: white; position: sticky; top: 0; }
+td:first-child, th:first-child { text-align: left; }
+tr.mismatch td { background: #ffe3e3; }
+.note { color: #52606d; font-size: 0.9rem; max-width: 60rem; margin-bottom: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Energy consumption reconciliation report</h1>
+<div class="sub">Period 2025-01-01 to 2025-01-31 | Reconciled at 2026-12-13 21:51:12.091819+01:00 | Report generated 2026-12-13 21:55</div>
+<div class="verdict ok">All 31 days reconcile: raw source totals equal mart totals</div>
+<div class="cards">
+<div class="card"><div class="n">31</div><div class="l">days checked</div></div>
+<div class="card"><div class="n">31</div><div class="l">days matched</div></div>
+<div class="card"><div class="n">0</div><div class="l">days with mismatch</div></div>
+<div class="card"><div class="n">44,170,690</div><div class="l">total consumption MWh</div></div>
+<div class="card"><div class="n">42,431,050</div><div class="l">total generation MWh</div></div>
+</div>
+<div class="note">Method: for each Europe/Berlin local day, totals computed directly from the raw SMARD tables are compared with the totals in the daily mart. Three checks run per day: consumption total, generation total and consumption record count. Totals may differ by at most 0.001 MWh (floating-point tolerance); record counts must match exactly. Data: SMARD (Bundesnetzagentur), public data.</div>
+<table>
+<thead><tr>
+<th>Date</th><th>Source consumption MWh</th><th>Mart consumption MWh</th><th>Diff MWh</th>
+<th>Source records</th><th>Mart records</th><th>Record diff</th>
+<th>Source generation MWh</th><th>Mart generation MWh</th><th>Diff MWh</th><th>Status</th>
+</tr></thead>
+<tbody>
+<tr><td>2025-01-01</td><td>1,180,492.00</td><td>1,180,492.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,437,062.25</td><td>1,437,062.25</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-02</td><td>1,306,006.25</td><td>1,306,006.25</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,367,472.50</td><td>1,367,472.50</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-03</td><td>1,366,766.25</td><td>1,366,766.25</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,514,692.00</td><td>1,514,692.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-04</td><td>1,264,564.50</td><td>1,264,564.50</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,161,745.50</td><td>1,161,745.50</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-05</td><td>1,225,571.75</td><td>1,225,571.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,186,401.00</td><td>1,186,401.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-06</td><td>1,346,586.25</td><td>1,346,586.25</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,526,963.50</td><td>1,526,963.50</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-07</td><td>1,479,229.75</td><td>1,479,229.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,595,668.75</td><td>1,595,668.75</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-08</td><td>1,538,766.50</td><td>1,538,766.50</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,536,224.25</td><td>1,536,224.25</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-09</td><td>1,497,376.75</td><td>1,497,376.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,396,396.50</td><td>1,396,396.50</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-10</td><td>1,535,796.75</td><td>1,535,796.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,501,242.16</td><td>1,501,242.16</td><td>-0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-11</td><td>1,344,364.00</td><td>1,344,364.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,399,089.51</td><td>1,399,089.51</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-12</td><td>1,268,635.00</td><td>1,268,635.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,159,104.95</td><td>1,159,104.95</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-13</td><td>1,543,399.00</td><td>1,543,399.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,349,033.30</td><td>1,349,033.30</td><td>-0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-14</td><td>1,617,477.50</td><td>1,617,477.50</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,635,839.11</td><td>1,635,839.11</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-15</td><td>1,525,815.00</td><td>1,525,815.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,316,736.25</td><td>1,316,736.25</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-16</td><td>1,545,103.75</td><td>1,545,103.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,280,302.00</td><td>1,280,302.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-17</td><td>1,544,152.00</td><td>1,544,152.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,227,132.00</td><td>1,227,132.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-18</td><td>1,324,961.25</td><td>1,324,961.25</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,100,376.50</td><td>1,100,376.50</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-19</td><td>1,252,942.75</td><td>1,252,942.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,120,835.75</td><td>1,120,835.75</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-20</td><td>1,518,645.00</td><td>1,518,645.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,253,281.00</td><td>1,253,281.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-21</td><td>1,531,658.00</td><td>1,531,658.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,348,015.00</td><td>1,348,015.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-22</td><td>1,508,915.75</td><td>1,508,915.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,433,488.50</td><td>1,433,488.50</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-23</td><td>1,526,153.25</td><td>1,526,153.25</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,580,034.75</td><td>1,580,034.75</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-24</td><td>1,486,932.00</td><td>1,486,932.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,570,853.25</td><td>1,570,853.25</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-25</td><td>1,292,431.75</td><td>1,292,431.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,251,284.75</td><td>1,251,284.75</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-26</td><td>1,193,862.00</td><td>1,193,862.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,097,831.00</td><td>1,097,831.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-27</td><td>1,484,311.50</td><td>1,484,311.50</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,514,403.00</td><td>1,514,403.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-28</td><td>1,483,767.00</td><td>1,483,767.00</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,382,043.00</td><td>1,382,043.00</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-29</td><td>1,491,606.50</td><td>1,491,606.50</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,508,207.25</td><td>1,508,207.25</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-30</td><td>1,486,554.25</td><td>1,486,554.25</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,317,802.25</td><td>1,317,802.25</td><td>0.0000</td><td>MATCH</td></tr>
+<tr><td>2025-01-31</td><td>1,457,845.75</td><td>1,457,845.75</td><td>0.0000</td><td>24</td><td>24</td><td>0</td><td>1,361,488.75</td><td>1,361,488.75</td><td>0.0000</td><td>MATCH</td></tr>
+</tbody>
+</table>
+</body>
+</html>
