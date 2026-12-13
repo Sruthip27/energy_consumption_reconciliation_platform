@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: stg_smard_consumption
+    description: "Grain: one row per hour (timestamp_utc). Cleaned, deduplicated SMARD consumption in MWh."
+    columns:
+      - name: timestamp_utc
+        data_tests: [unique, not_null]
+      - name: report_date
+        data_tests: [not_null]
+      - name: consumption_mwh
+        data_tests:
+          - not_null
+          - non_negative
+
+  - name: stg_smard_prices
+    description: "Grain: one row per hour (timestamp_utc). Day-ahead price DE-LU in EUR/MWh."
+    columns:
+      - name: timestamp_utc
+        data_tests: [unique, not_null]
+      - name: report_date
+        data_tests: [not_null]
+      - name: price_eur_per_mwh
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                min_value: -600
+                max_value: 5000
+
+  - name: stg_smard_generation
+    description: "Grain: one row per hour and energy source (generation_key)."
+    columns:
+      - name: generation_key
+        data_tests: [unique, not_null]
+      - name: timestamp_utc
+        data_tests: [not_null]
+      - name: energy_source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - lignite
+                  - wind_offshore
+                  - hydro
+                  - other_conventional
+                  - other_renewable
+                  - biomass
+                  - wind_onshore
+                  - solar
+                  - hard_coal
+                  - pumped_storage
+                  - natural_gas
+      - name: generation_mwh
+        data_tests:
+          - not_null
+          - non_negative
+
+  - name: stg_weather
+    description: "Grain: one row per location and hour (location_id, timestamp_utc)."
+    columns:
+      - name: timestamp_utc
+        data_tests: [unique, not_null]
+      - name: location_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['berlin']
+      - name: temperature_c
+        data_tests:
+          - value_between:
+              arguments:
+                min_value: -60
+                max_value: 60
+      - name: shortwave_radiation_wm2
+        data_tests:
+          - non_negative

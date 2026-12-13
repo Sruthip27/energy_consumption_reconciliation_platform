@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_energy_weather_hourly
+    description: "Grain: one row per hour (timestamp_utc). Joins consumption, generation, price and weather."
+    columns:
+      - name: timestamp_utc
+        data_tests: [unique, not_null]
+      - name: report_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_daily_energy')
+                field: report_date
+      - name: consumption_mwh
+        data_tests: [not_null]

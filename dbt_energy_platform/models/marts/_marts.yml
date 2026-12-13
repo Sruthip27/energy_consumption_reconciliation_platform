@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_daily_energy
+    description: "Grain: one row per report_date (Europe/Berlin local date)."
+    columns:
+      - name: report_date
+        data_tests: [unique, not_null]
+      - name: total_consumption_mwh
+        data_tests:
+          - not_null
+          - non_negative
+      - name: total_generation_mwh
+        data_tests:
+          - not_null
+          - non_negative
+      - name: avg_price_eur_per_mwh
+        data_tests: [not_null]
+      - name: hourly_record_count
+        data_tests: [not_null]
