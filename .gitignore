@@ -1,0 +1,16 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.env
+*.duckdb
+*.duckdb.wal
+logs/
+dbt_logs/
+target/
+dbt_packages/
+.DS_Store
+
+# Ignore data contents, keep folder placeholders
+data/**
+!data/**/
+!data/**/.gitkeep

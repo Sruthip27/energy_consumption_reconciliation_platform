@@ -1,0 +1,7 @@
+﻿requests
+pandas
+duckdb
+dbt-core
+dbt-duckdb
+python-dotenv
+pytest
