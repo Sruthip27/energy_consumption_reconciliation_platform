@@ -1,0 +1,2 @@
+export AIRFLOW__CORE__DAGS_FOLDER=/mnt/c/Users/Sruthi/energy_consumption_reconciliation_platform/orchestration/dags
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
