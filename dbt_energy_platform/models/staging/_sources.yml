@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw SMARD and Open-Meteo data loaded by the Python ingestion.
+    tables:
+      - name: raw_smard_generation
+      - name: raw_smard_consumption
+      - name: raw_smard_prices
+      - name: raw_weather
