@@ -14,3 +14,6 @@ dbt_packages/
 data/**
 !data/**/
 !data/**/.gitkeep
+
+# Private learning notes
+dev_notes/
